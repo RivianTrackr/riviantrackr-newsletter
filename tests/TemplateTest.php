@@ -35,7 +35,9 @@ final class TemplateTest extends TestCase {
 	public function test_contains_sections_and_escapes_titles(): void {
 		$html = Template::issue( $this->issue() );
 		$this->assertStringContainsString( '>Software update</p>', $html );
-		$this->assertStringContainsString( '>Top story</p>', $html );
+		$this->assertStringNotContainsString( 'Top story', $html );
+		$this->assertStringContainsString( '>Read the story</a>', $html );
+		$this->assertStringNotContainsString( '&rarr;', $html );
 		$this->assertStringContainsString( '>More this week</p>', $html );
 		$this->assertStringContainsString( 'R2 wins &lt;SUV&gt; of the Year', $html );
 		$this->assertStringNotContainsString( '<SUV>', $html );
@@ -82,7 +84,7 @@ final class TemplateTest extends TestCase {
 	public function test_empty_sections_are_left_out(): void {
 		$html = Template::issue( $this->issue( [ 'updates' => [], 'intro' => '' ] ) );
 		$this->assertStringNotContainsString( '>Software update</p>', $html );
-		$this->assertStringContainsString( '>Top story</p>', $html );
+		$this->assertStringContainsString( '>Read the story</a>', $html );
 	}
 
 	public function test_footer_has_address_lines(): void {

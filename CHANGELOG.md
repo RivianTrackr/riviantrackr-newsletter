@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.2
+
+Plainer top of the issue, in the email and the web version. Readers said the old one looked AI-made.
+
+- No gold stripe and no boxed card: the issue sits on one plain page.
+- The masthead date is regular text, not monospace.
+- The intro signature is plain weight.
+- No "Top story" label; the lead story follows a thin rule after the intro.
+- "Read the story" and "See what’s new" are ink links with the site's 2px gold underline, no arrow.
+
 ## 0.4.1
 
 The subscriber count endpoint (`/wp-json/riviantrackr-newsletter/v1/count`) lets Cloudflare cache it for 5 minutes (`s-maxage=300`) instead of `no-store`. It was reaching the server about 7,850 times a day for one site-wide number. Browsers still fetch it fresh, so a new signup shows within 5 minutes. Takes effect once the path is in the Cloudflare cache rule.
