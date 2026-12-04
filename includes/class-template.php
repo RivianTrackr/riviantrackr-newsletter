@@ -88,14 +88,16 @@ final class Template {
 		if ( '' !== $intro ) {
 			$sign  = (string) ( $d['signature'] ?? '' );
 			$body .= '<tr><td class="rtnl-pad" style="padding:24px 32px 8px;">' . $intro
-				. ( '' !== $sign ? '<p class="rtnl-h" style="margin:0 0 4px;font:600 15px/1.4 ' . $sans . ';color:' . $c['heading'] . ';">' . esc_html( $sign ) . '</p>' : '' )
+				. ( '' !== $sign ? '<p class="rtnl-t" style="margin:0 0 4px;font:400 16px/1.65 ' . $sans . ';color:' . $c['text'] . ';">' . esc_html( $sign ) . '</p>' : '' )
 				. '</td></tr>';
 		}
 
-		// Top story: the lead, with its photo.
+		// The lead story, with its photo. No label: it's first and has the picture.
 		$lead = $stories[0] ?? null;
 		if ( null !== $lead ) {
-			$body .= self::label_row( __( 'Top story', 'riviantrackr-newsletter' ), '' !== $intro );
+			$body .= '' !== $intro
+				? '<tr><td class="rtnl-pad" style="padding:16px 32px 24px;"><div class="rtnl-line" style="border-top:1px solid ' . $c['line'] . ';height:0;line-height:0;font-size:0;">&nbsp;</div></td></tr>'
+				: '<tr><td style="padding:24px 0 0;"></td></tr>';
 			$body .= self::hero( $lead );
 		}
 
@@ -106,7 +108,7 @@ final class Template {
 				. '<p class="rtnl-a" style="margin:0 0 4px;font:600 13px/1.3 ' . $sans . ';color:' . $c['accent'] . ';">' . esc_html__( 'Software update', 'riviantrackr-newsletter' ) . '</p>'
 				. '<a class="rtnl-h" href="' . esc_url( (string) $item['url'] ) . '" style="font:600 22px/1.25 ' . $mono . ';color:' . $c['heading'] . ';text-decoration:none;">' . esc_html( (string) $item['title'] ) . '</a>'
 				. ( '' !== (string) ( $item['summary'] ?? '' ) ? '<p class="rtnl-t2" style="margin:8px 0 10px;font:400 15px/1.55 ' . $sans . ';color:' . $c['text2'] . ';">' . esc_html( (string) $item['summary'] ) . '</p>' : '' )
-				. '<a class="rtnl-a" href="' . esc_url( (string) $item['url'] ) . '" style="font:600 14px/1.3 ' . $sans . ';color:' . $c['accent'] . ';text-decoration:none;">' . esc_html__( 'See what’s new', 'riviantrackr-newsletter' ) . ' &rarr;</a>'
+				. self::text_link( esc_url( (string) $item['url'] ), __( 'See what’s new', 'riviantrackr-newsletter' ) )
 				. '</td></tr></table></td></tr>';
 		}
 
@@ -235,8 +237,15 @@ final class Template {
 			. ( '' !== $image ? '<a href="' . $url . '"><img src="' . esc_url( $image ) . '" width="536" alt="' . esc_attr( (string) ( $item['image_alt'] ?? '' ) ) . '" style="display:block;width:100%;max-width:536px;height:auto;border:0;border-radius:10px;margin:0 0 16px;background:' . $c['raised'] . ';"></a>' : '' )
 			. '<a class="rtnl-h" href="' . $url . '" style="font:700 23px/1.25 ' . $sans . ';letter-spacing:-0.4px;color:' . $c['heading'] . ';text-decoration:none;">' . esc_html( (string) $item['title'] ) . '</a>'
 			. ( '' !== (string) ( $item['summary'] ?? '' ) ? '<p class="rtnl-t2" style="margin:8px 0 10px;font:400 15px/1.6 ' . $sans . ';color:' . $c['text2'] . ';">' . esc_html( (string) $item['summary'] ) . '</p>' : '' )
-			. '<a class="rtnl-a" href="' . $url . '" style="font:600 14px/1.3 ' . $sans . ';color:' . $c['accent'] . ';text-decoration:none;">' . esc_html__( 'Read the story', 'riviantrackr-newsletter' ) . ' &rarr;</a>'
+			. self::text_link( $url, __( 'Read the story', 'riviantrackr-newsletter' ) )
 			. '</td></tr>';
+	}
+
+	/**
+	 * An ink link with the site's gold underline.
+	 */
+	private static function text_link( string $url, string $label ): string {
+		return '<a class="rtnl-h" href="' . $url . '" style="font:500 15px/1.4 ' . self::SANS . ';color:' . self::LIGHT['heading'] . ';text-decoration:underline;text-decoration-color:' . self::LIGHT['gold'] . ';text-decoration-thickness:2px;text-underline-offset:3px;">' . esc_html( $label ) . '</a>';
 	}
 
 	/**
@@ -274,7 +283,7 @@ final class Template {
 			. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
 			. $logo
 			. '<td valign="middle" class="rtnl-h" style="font:700 19px/1.2 ' . self::SANS . ';letter-spacing:-0.3px;color:' . $c['heading'] . ';">' . $name . '</td>'
-			. ( '' !== $date_label ? '<td align="right" valign="middle" class="rtnl-m" style="font:500 13px/1.2 ' . self::MONO . ';color:' . $c['muted'] . ';white-space:nowrap;">' . esc_html( $date_label ) . '</td>' : '' )
+			. ( '' !== $date_label ? '<td align="right" valign="middle" class="rtnl-m" style="font:400 14px/1.2 ' . self::SANS . ';color:' . $c['muted'] . ';white-space:nowrap;">' . esc_html( $date_label ) . '</td>' : '' )
 			. '</tr></table></td></tr>'
 			. '<tr><td class="rtnl-pad" style="padding:0 32px;"><div class="rtnl-line" style="border-top:1px solid ' . $c['line'] . ';height:0;line-height:0;font-size:0;">&nbsp;</div></td></tr>';
 	}
@@ -284,11 +293,11 @@ final class Template {
 		$d       = self::DARK;
 		$sans    = self::SANS;
 		$preview = '' !== $preview
-			? '<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:' . $c['page'] . ';">' . esc_html( $preview ) . str_repeat( '&#8204;&nbsp;', 40 ) . '</div>'
+			? '<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:' . $c['card'] . ';">' . esc_html( $preview ) . str_repeat( '&#8204;&nbsp;', 40 ) . '</div>'
 			: '';
 
-		$dark_css = ".rtnl-page{background:{$d['page']} !important}"
-			. ".rtnl-card{background:{$d['card']} !important;border-color:{$d['line']} !important;border-top-color:" . self::LIGHT['gold'] . ' !important}'
+		$dark_css = ".rtnl-page{background:{$d['card']} !important}"
+			. ".rtnl-card{background:{$d['card']} !important}"
 			. ".rtnl-h,.rtnl-h a{color:{$d['heading']} !important}"
 			. ".rtnl-t{color:{$d['text']} !important}"
 			. ".rtnl-t2{color:{$d['text2']} !important}"
@@ -309,11 +318,11 @@ final class Template {
 			. '@media (prefers-color-scheme:dark){' . $dark_css . '}'
 			. $ogsc
 			. '</style></head>'
-			. '<body class="rtnl-page" style="margin:0;padding:0;background:' . $c['page'] . ';">'
+			. '<body class="rtnl-page" style="margin:0;padding:0;background:' . $c['card'] . ';">'
 			. $preview
-			. '<table role="presentation" class="rtnl-page" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' . $c['page'] . ';">'
-			. '<tr><td align="center" style="padding:24px 12px;">'
-			. '<table role="presentation" class="rtnl-card" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:' . $c['card'] . ';border:1px solid ' . $c['line'] . ';border-radius:12px;border-top:4px solid ' . $c['gold'] . ';">'
+			. '<table role="presentation" class="rtnl-page" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' . $c['card'] . ';">'
+			. '<tr><td align="center" style="padding:8px 0;">'
+			. '<table role="presentation" class="rtnl-card" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:' . $c['card'] . ';">'
 			. $masthead
 			. $body
 			. '</table>'
