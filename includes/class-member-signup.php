@@ -54,7 +54,7 @@ final class MemberSignup {
 				/* translators: %s: newsletter name */
 				printf( esc_html__( 'Send me %s', 'riviantrackr-newsletter' ), esc_html( $name ) );
 				?>
-				<span class="rtpk-signup__check-note"><?php esc_html_e( 'The week’s Rivian news in one email every Friday. Unsubscribe any time.', 'riviantrackr-newsletter' ); ?></span>
+				<span class="rtpk-signup__check-note"><?php esc_html_e( 'Every Friday morning. Unsubscribe any time.', 'riviantrackr-newsletter' ); ?></span>
 			</span>
 		</label>
 		<?php
