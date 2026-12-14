@@ -124,7 +124,7 @@ final class SignupForm {
 	/**
 	 * The sidebar card. Signed-out visitors get the same HTML (cache-safe).
 	 * Signed-in members who subscribe see a "You're subscribed" card that
-	 * points to the Newsletter tab on their account page. The rest get a
+	 * points to the Notifications tab on their account page. The rest get a
 	 * one-click Subscribe button.
 	 */
 	private function render_sidebar(): string {
