@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.3
+
+The sidebar card's "Read the latest issue" and "Manage your subscription" links sit 10px apart again. 0.6.2's larger tap area spread them about 30px apart because the card's own margin reset won over the links' negative margin.
+
 ## 0.6.2
 
 The invitation email's footnote points to the Notifications tab on the account page, where the newsletter switch lives since 0.6.1. The admin mono stack starts with `ui-monospace` so it doesn't fall back to Courier on iPhone. The sidebar card's "Read the latest issue" and "Manage your subscription" links get a 40px tap area without moving anything.
