@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0
+
+Newsletter at account signup. Needs RivianTrackr Passkeys 1.15.0.
+
+- The join form has a "Send me RivianTrackr Weekly" box, never ticked by default. Ticking it subscribes the new member when they click the link in their signup email, so that click is the confirmation. Logged as source `signup`.
+- New members who left it unticked see a one-tap Subscribe under the passkey setup card, the first screen after confirming. It shows once, and not to anyone already on the list. Logged as source `welcome`.
+- The dashboard's sources list shows both.
+
 ## 0.4.2
 
 Plainer top of the issue, in the email and the web version. Readers said the old one looked AI-made.

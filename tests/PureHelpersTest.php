@@ -117,4 +117,11 @@ final class PureHelpersTest extends TestCase {
 		$this->assertSame( 'rtnl_subs_live_3', \RivianTrackr\Newsletter\Stats::count_key( 3, \RivianTrackr\Newsletter\Stats::LIVE_TTL ) );
 		$this->assertSame( 'rtnl_subs_3', \RivianTrackr\Newsletter\Stats::count_key( 3, HOUR_IN_SECONDS ) );
 	}
+
+	public function test_signup_box_counts_only_when_ticked(): void {
+		$this->assertTrue( \RivianTrackr\Newsletter\MemberSignup::opted_in( [ 'extras' => [ 'rtnl_optin' => '1' ] ] ) );
+		$this->assertFalse( \RivianTrackr\Newsletter\MemberSignup::opted_in( [ 'extras' => [] ] ), 'unticked boxes are not sent' );
+		$this->assertFalse( \RivianTrackr\Newsletter\MemberSignup::opted_in( [] ), 'rows from before passkeys 1.15' );
+		$this->assertFalse( \RivianTrackr\Newsletter\MemberSignup::opted_in( [ 'extras' => [ 'rtnl_optin' => 'yes' ] ] ) );
+	}
 }
