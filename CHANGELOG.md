@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2
+
+The invitation email's footnote points to the Notifications tab on the account page, where the newsletter switch lives since 0.6.1. The admin mono stack starts with `ui-monospace` so it doesn't fall back to Courier on iPhone. The sidebar card's "Read the latest issue" and "Manage your subscription" links get a 40px tap area without moving anything.
+
 ## 0.6.1
 
 The newsletter is a switch on the account page's Notifications tab, with members' other emails, instead of a tab of its own. Needs RivianTrackr Passkeys 1.16.0; with an older version the Newsletter tab stays. The sidebar card's "Manage your subscription" link opens the Notifications tab.

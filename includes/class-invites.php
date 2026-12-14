@@ -102,7 +102,7 @@ final class Invites {
 				'body'     => sprintf( __( "I'm starting %s, a short email every Friday morning with the week's Rivian news, the latest software updates and our newest stories.\n\nYou have a RivianTrackr account, so I wanted to ask before sending you anything. If you'd like it, tap the button. If not, do nothing and this is the only email you'll get about it.\n\nJose", 'riviantrackr-newsletter' ), $name ),
 				'button'   => __( 'Yes, send it to me', 'riviantrackr-newsletter' ),
 				'url'      => $this->subscriptions->invite_link( $user ),
-				'footnote' => __( 'The link works for 30 days. You can also turn it on later from the Newsletter tab on your account page.', 'riviantrackr-newsletter' ),
+				'footnote' => __( 'The link works for 30 days. You can also turn it on later from the Notifications tab on your account page.', 'riviantrackr-newsletter' ),
 			]
 		);
 	}
