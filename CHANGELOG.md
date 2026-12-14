@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1
+
+The note under the join form's newsletter box is shorter ("Every Friday morning. Unsubscribe any time.") so it fits on one line.
+
 ## 0.5.0
 
 Newsletter at account signup. Needs RivianTrackr Passkeys 1.15.0.
