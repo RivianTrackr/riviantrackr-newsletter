@@ -130,7 +130,11 @@
 				button.addEventListener( 'click', function () {
 					var want = member.dataset.subscribed !== '1';
 					busy( button, true );
-					post( '/me', { subscribed: want } ).then( function () {
+					var body = { subscribed: want };
+					if ( button.dataset.rtnlSource ) {
+						body.source = button.dataset.rtnlSource;
+					}
+					post( '/me', body ).then( function () {
 						busy( button, false );
 						member.dataset.subscribed = want ? '1' : '0';
 						member.querySelectorAll( '[data-rtnl-state]' ).forEach( function ( el ) {

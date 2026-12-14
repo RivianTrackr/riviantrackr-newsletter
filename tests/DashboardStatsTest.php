@@ -50,7 +50,7 @@ final class DashboardStatsTest extends TestCase {
 				'invite'  => [ 'in' => 93, 'out' => 0 ],
 			]
 		);
-		$this->assertSame( [ 'form_page', 'form_sidebar', 'form_box', 'form', 'invite', 'account' ], array_keys( $rows ) );
+		$this->assertSame( [ 'form_page', 'form_sidebar', 'form_box', 'form', 'signup', 'welcome', 'invite', 'account' ], array_keys( $rows ) );
 		$this->assertSame( 319, $rows['form'] );
 		$this->assertArrayNotHasKey( 'form', DashboardPage::source_rows( [] ) );
 	}

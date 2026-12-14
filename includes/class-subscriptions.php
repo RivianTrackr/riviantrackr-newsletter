@@ -28,6 +28,9 @@ final class Subscriptions {
 
 	public const STATUS_CACHE = 'rtnl_status_';
 
+	/** Member toggles that may name themselves as the source (/me). */
+	public const MEMBER_SOURCES = [ 'account', 'welcome' ];
+
 	/** Where the signup form sits, logged as the source of the signup. */
 	public const PLACEMENTS = [ 'page', 'sidebar', 'box' ];
 
@@ -117,11 +120,12 @@ final class Subscriptions {
 
 	public function rest_me( \WP_REST_Request $request ): \WP_REST_Response|\WP_Error {
 		$user = wp_get_current_user();
-		$want = rest_sanitize_boolean( $request->get_param( 'subscribed' ) );
-		$ip   = self::client_ip();
-		$done = $want
-			? $this->subscribe( $user->user_email, 'account', $user->ID, $ip )
-			: $this->unsubscribe( $user->user_email, 'account', $user->ID, $ip );
+		$want   = rest_sanitize_boolean( $request->get_param( 'subscribed' ) );
+		$ip     = self::client_ip();
+		$source = in_array( (string) $request->get_param( 'source' ), self::MEMBER_SOURCES, true ) ? (string) $request->get_param( 'source' ) : 'account';
+		$done   = $want
+			? $this->subscribe( $user->user_email, $source, $user->ID, $ip )
+			: $this->unsubscribe( $user->user_email, $source, $user->ID, $ip );
 		return is_wp_error( $done ) ? $done : new \WP_REST_Response( [ 'subscribed' => $want ] );
 	}
 
