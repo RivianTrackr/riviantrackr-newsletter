@@ -88,6 +88,9 @@ html[data-rt-theme="dark"] .rtnl-signup {
 }
 
 .rtnl-signup__more {
+	display: inline-block;
+	margin: -11px 0;
+	padding: 11px 0;
 	color: var(--rtc-accent-text, #8a5800);
 	font-size: 13px;
 	font-weight: 600;

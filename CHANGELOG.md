@@ -2,7 +2,7 @@
 
 ## 0.6.2
 
-The invitation email's footnote points to the Notifications tab on the account page, where the newsletter switch lives since 0.6.1. The admin mono stack starts with `ui-monospace` so it doesn't fall back to Courier on iPhone.
+The invitation email's footnote points to the Notifications tab on the account page, where the newsletter switch lives since 0.6.1. The admin mono stack starts with `ui-monospace` so it doesn't fall back to Courier on iPhone. The sidebar card's "Read the latest issue" and "Manage your subscription" links get a 40px tap area without moving anything.
 
 ## 0.6.1
 
