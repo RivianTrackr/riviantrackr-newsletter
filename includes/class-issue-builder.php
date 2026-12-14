@@ -328,6 +328,7 @@ final class IssueBuilder {
 			'intro'           => (string) get_post_meta( $issue_id, '_rtnl_intro', true ),
 			'updates'         => $parts['updates'],
 			'stories'         => $parts['stories'],
+			'requests'        => self::requests( $issue_id ),
 			'site_url'        => home_url( '/' ),
 			'logo_url'        => RTNL_URL . 'assets/logo.png',
 			'socials'         => self::socials(),
@@ -339,6 +340,33 @@ final class IssueBuilder {
 			// Brevo fills these merge tags at send time.
 			'unsubscribe_url' => $preview ? '#' : '{{ unsubscribe }}',
 			'mirror_url'      => $preview ? '#' : '{{ mirror }}',
+		];
+	}
+
+	/**
+	 * The requests board's section for this issue's window, from the
+	 * riviantrackr_newsletter_requests filter (the RivianTrackr Requests
+	 * plugin answers it). Empty when nothing answers or nothing happened.
+	 *
+	 * @return array{items:array<int,array<string,string>>,url:string}
+	 */
+	public static function requests( int $issue_id ): array {
+		$start = (int) get_post_meta( $issue_id, '_rtnl_window_start', true );
+		$end   = (int) get_post_meta( $issue_id, '_rtnl_window_end', true );
+		$out   = $start > 0 && $end > $start ? apply_filters( 'riviantrackr_newsletter_requests', null, $start, $end ) : null;
+		$items = [];
+		foreach ( (array) ( is_array( $out ) ? ( $out['items'] ?? [] ) : [] ) as $item ) {
+			if ( is_array( $item ) && '' !== (string) ( $item['title'] ?? '' ) && '' !== (string) ( $item['url'] ?? '' ) ) {
+				$items[] = [
+					'title' => (string) $item['title'],
+					'url'   => (string) $item['url'],
+					'short' => (string) ( $item['short'] ?? '' ),
+				];
+			}
+		}
+		return [
+			'items' => array_slice( $items, 0, 8 ),
+			'url'   => [] !== $items && is_array( $out ) ? (string) ( $out['url'] ?? '' ) : '',
 		];
 	}
 
