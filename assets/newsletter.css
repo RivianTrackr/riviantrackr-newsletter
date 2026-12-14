@@ -97,6 +97,12 @@ html[data-rt-theme="dark"] .rtnl-signup {
 	text-decoration: none;
 }
 
+/* The sidebar card zeroes its children's margins, so the links' -11px needs
+   the card's specificity to keep the 40px tap area from spreading them apart. */
+.rtnl-signup.rtnl-signup--sidebar > .rtnl-signup__more {
+	margin: -11px 0;
+}
+
 .rtnl-signup__more:hover {
 	color: var(--rtc-accent-text-hover, #6f4700);
 }
