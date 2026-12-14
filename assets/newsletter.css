@@ -283,6 +283,53 @@ html[data-rt-theme="dark"] .rtnl-signup__link:hover {
 	overflow: hidden;
 }
 
+/* One-tap prompt under the passkey setup card, the first screen after
+   signup (passkeys plugin). Sits inside that card, below a hairline. */
+.rtnl-signup.rtnl-welcome {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 16px;
+	margin: 20px 0 0;
+	padding: 20px 0 0;
+	border-top: 1px solid var(--rtnl-line);
+}
+
+.rtnl-welcome__text {
+	flex: 1 1 220px;
+	min-width: 0;
+}
+
+.rtnl-welcome .rtnl-welcome__title {
+	margin: 0 0 2px;
+	color: var(--rtnl-heading);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.rtnl-welcome .rtnl-welcome__desc {
+	margin: 0;
+	color: var(--rtnl-text-2);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.rtnl-welcome .rtnl-welcome__action {
+	flex: none;
+}
+
+.rtnl-welcome .rtnl-signup__msg {
+	flex-basis: 100%;
+	margin: 0;
+}
+
+@media (max-width: 480px) {
+	.rtnl-welcome .rtnl-welcome__action {
+		flex-basis: 100%;
+	}
+}
+
 [data-rtnl-signup] [hidden] {
 	display: none !important;
 }

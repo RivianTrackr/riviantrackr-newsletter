@@ -382,17 +382,17 @@ final class DashboardPage {
 	}
 
 	/**
-	 * Sources in display order with their join counts. The invite row is
-	 * always shown, the legacy form row only when it has signups. Pure, for tests.
+	 * Sources in display order with their join counts. Every row is always
+	 * shown except the legacy form row, only when it has signups. Pure, for tests.
 	 *
 	 * @param array<string,array{in: int, out: int}> $sources From Stats::by_source().
 	 * @return array<string,int>
 	 */
 	public static function source_rows( array $sources ): array {
 		$out = [];
-		foreach ( [ 'form_page', 'form_sidebar', 'form_box', 'form', 'invite', 'account' ] as $key ) {
+		foreach ( [ 'form_page', 'form_sidebar', 'form_box', 'form', 'signup', 'welcome', 'invite', 'account' ] as $key ) {
 			$n = (int) ( $sources[ $key ]['in'] ?? 0 );
-			if ( 'invite' === $key || 'account' === $key || $n > 0 || str_starts_with( $key, 'form_' ) ) {
+			if ( 'form' !== $key || $n > 0 ) {
 				$out[ $key ] = $n;
 			}
 		}
@@ -410,6 +410,8 @@ final class DashboardPage {
 			'form_sidebar' => __( 'Sidebar', 'riviantrackr-newsletter' ),
 			'form_box'     => __( 'Signup box on other pages', 'riviantrackr-newsletter' ),
 			'form'         => __( 'Signup form, confirmed', 'riviantrackr-newsletter' ),
+			'signup'       => __( 'Box at account signup', 'riviantrackr-newsletter' ),
+			'welcome'      => __( 'Prompt after signup', 'riviantrackr-newsletter' ),
 			'account'      => __( 'Account page', 'riviantrackr-newsletter' ),
 			'invite'       => __( 'Member invite', 'riviantrackr-newsletter' ),
 		];
