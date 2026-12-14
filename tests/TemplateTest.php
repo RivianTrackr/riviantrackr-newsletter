@@ -53,6 +53,24 @@ final class TemplateTest extends TestCase {
 		$this->assertStringContainsString( 'src="https://riviantrackr.com/a-300x169.jpg" width="112"', $html );
 	}
 
+	public function test_requests_section(): void {
+		$this->assertStringNotContainsString( 'From the requests board', Template::issue( $this->issue() ) );
+		$html = Template::issue(
+			$this->issue(
+				[
+					'requests' => [
+						'items' => [ [ 'title' => 'Bring <Cast> to the R2', 'url' => 'https://example.com/requests/cast/', 'short' => 'Now planned' ] ],
+						'url'   => 'https://example.com/requests/',
+					],
+				]
+			)
+		);
+		$this->assertStringContainsString( 'From the requests board', $html );
+		$this->assertStringContainsString( 'Bring &lt;Cast&gt; to the R2', $html );
+		$this->assertStringContainsString( 'Now planned', $html );
+		$this->assertStringContainsString( 'Vote on the board', $html );
+	}
+
 	public function test_footer_social_icons(): void {
 		$html = Template::issue( $this->issue( [ 'socials' => [ [ 'name' => 'YouTube', 'url' => 'https://www.youtube.com/@RivianTrackr', 'icon' => 'https://riviantrackr.com/yt.png' ], [ 'name' => 'X', 'url' => 'https://x.com/RivianTrackr', 'icon' => 'https://riviantrackr.com/x.png' ] ] ] ) );
 		$this->assertStringContainsString( 'href="https://www.youtube.com/@RivianTrackr"', $html );

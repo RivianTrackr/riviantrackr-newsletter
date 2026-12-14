@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0
+
+Each issue can end with a "From the requests board" section, before the button: requests newly Planned during the issue's window, then up to four new requests by votes, and a "Vote on the board" link. The list comes from the `riviantrackr_newsletter_requests` filter (`null, $start, $end` in, `['items' => [['title','url','short']], 'url']` out), which RivianTrackr Requests 1.2.0 answers. No section when nothing answers or nothing happened that week.
+
 ## 0.5.1
 
 The note under the join form's newsletter box is shorter ("Every Friday morning. Unsubscribe any time.") so it fits on one line.

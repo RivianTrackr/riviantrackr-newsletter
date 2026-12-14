@@ -121,6 +121,18 @@ final class Template {
 			}
 		}
 
+		// From the owner requests board: newly planned, then new requests by votes.
+		$requests = (array) ( $d['requests']['items'] ?? [] );
+		if ( [] !== $requests ) {
+			$body .= self::label_row( __( 'From the requests board', 'riviantrackr-newsletter' ) );
+			foreach ( array_values( $requests ) as $i => $item ) {
+				$body .= self::row( (array) $item, $i > 0 );
+			}
+			if ( '' !== (string) ( $d['requests']['url'] ?? '' ) ) {
+				$body .= '<tr><td class="rtnl-pad" style="padding:4px 32px 8px;">' . self::text_link( esc_url( (string) $d['requests']['url'] ), __( 'Vote on the board', 'riviantrackr-newsletter' ) ) . '</td></tr>';
+			}
+		}
+
 		$body .= '<tr><td class="rtnl-pad" align="center" style="padding:24px 32px 32px;">'
 			. '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-radius:8px;background:' . $c['gold'] . ';">'
 			. '<a href="' . $site_url . '" style="display:inline-block;padding:13px 22px;font:600 15px/1 ' . $sans . ';color:' . $c['on_gold'] . ';text-decoration:none;border-radius:8px;">'
