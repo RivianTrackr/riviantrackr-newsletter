@@ -31,7 +31,7 @@ final class Plugin {
 
 		$subscriptions->register_hooks();
 		$form->register_hooks();
-		( new AccountTab( $settings, $form ) )->register_hooks();
+		( new AccountTab( $settings, $form, $subscriptions ) )->register_hooks();
 		( new MemberSignup( $settings, $subscriptions ) )->register_hooks();
 		( new Scheduler( $settings, $builder, $writer ) )->register_hooks();
 		$invites->register_hooks();

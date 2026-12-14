@@ -8,16 +8,65 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Adds a Newsletter tab to the passkeys plugin's account page
- * ([riviantrackr_account]) through its riviantrackr_passkeys_account_tabs
- * filter. Does nothing when that plugin is inactive.
+ * Puts the newsletter on the passkeys plugin's account page
+ * ([riviantrackr_account]): a switch on its Notifications tab (passkeys
+ * 1.16.0 and later, riviantrackr_passkeys_notifications filter), or a
+ * Newsletter tab on older versions (riviantrackr_passkeys_account_tabs).
+ * Does nothing when that plugin is inactive.
  */
 final class AccountTab {
 
-	public function __construct( private Settings $settings, private SignupForm $form ) {}
+	public function __construct( private Settings $settings, private SignupForm $form, private Subscriptions $subscriptions ) {}
 
 	public function register_hooks(): void {
 		add_filter( 'riviantrackr_passkeys_account_tabs', [ $this, 'add_tab' ], 20, 2 );
+		add_filter( 'riviantrackr_passkeys_notifications', [ $this, 'add_notification' ], 10, 2 );
+	}
+
+	/**
+	 * Whether the passkeys plugin has a Notifications tab.
+	 */
+	public static function has_notifications_tab(): bool {
+		return class_exists( '\\RivianTrackr\\Passkeys\\Notifications' );
+	}
+
+	/**
+	 * The RivianTrackr Weekly switch on the Notifications tab.
+	 *
+	 * @param array<int,array<string,mixed>> $items Notification items.
+	 * @param \WP_User|null                  $user  The member.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public function add_notification( $items, $user = null ): array {
+		$items = is_array( $items ) ? $items : [];
+		if ( ! $user instanceof \WP_User || (int) $this->settings->get( 'list_id' ) <= 0 ) {
+			return $items;
+		}
+		$status  = $this->subscriptions->is_subscribed( $user->user_email );
+		$items[] = [
+			'id'    => 'newsletter',
+			'label' => (string) $this->settings->get( 'name' ),
+			'desc'  => __( 'The week’s news, software updates and stories, every Friday morning.', 'riviantrackr-newsletter' ),
+			'on'    => true === $status,
+			'error' => is_wp_error( $status ) ? __( 'We couldn’t check your subscription right now. Please try again later.', 'riviantrackr-newsletter' ) : '',
+			'set'   => [ $this, 'set' ],
+			'order' => 10,
+		];
+		return $items;
+	}
+
+	/**
+	 * Subscribe or unsubscribe a member from the Notifications tab.
+	 */
+	public function set( int $user_id, bool $on ): bool|\WP_Error {
+		$user = get_user_by( 'id', $user_id );
+		if ( ! $user instanceof \WP_User ) {
+			return new \WP_Error( 'rtnl_user', __( 'Sign in first.', 'riviantrackr-newsletter' ), [ 'status' => 403 ] );
+		}
+		$ip = Subscriptions::client_ip();
+		return $on
+			? $this->subscriptions->subscribe( $user->user_email, 'account', $user->ID, $ip )
+			: $this->subscriptions->unsubscribe( $user->user_email, 'account', $user->ID, $ip );
 	}
 
 	/**
@@ -27,7 +76,7 @@ final class AccountTab {
 	 */
 	public function add_tab( $tabs, $user = null ): array { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- Filter signature.
 		$tabs = is_array( $tabs ) ? $tabs : [];
-		if ( (int) $this->settings->get( 'list_id' ) <= 0 ) {
+		if ( (int) $this->settings->get( 'list_id' ) <= 0 || self::has_notifications_tab() ) {
 			return $tabs;
 		}
 		$tab = [

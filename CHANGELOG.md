@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1
+
+The newsletter is a switch on the account page's Notifications tab, with members' other emails, instead of a tab of its own. Needs RivianTrackr Passkeys 1.16.0; with an older version the Newsletter tab stays. The sidebar card's "Manage your subscription" link opens the Notifications tab.
+
 ## 0.6.0
 
 Each issue can end with a "From the requests board" section, before the button: requests newly Planned during the issue's window, then up to four new requests by votes, and a "Vote on the board" link. The list comes from the `riviantrackr_newsletter_requests` filter (`null, $start, $end` in, `['items' => [['title','url','short']], 'url']` out), which RivianTrackr Requests 1.2.0 answers. No section when nothing answers or nothing happened that week.
