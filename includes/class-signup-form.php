@@ -178,14 +178,15 @@ final class SignupForm {
 	}
 
 	/**
-	 * Where members manage the newsletter: the Newsletter tab of the account
-	 * page (passkeys plugin), else the newsletter page.
+	 * Where members manage the newsletter: the Notifications (or, on older
+	 * passkeys versions, Newsletter) tab of the account page, else the
+	 * newsletter page.
 	 */
 	private function manage_url( string $page ): string {
 		$options = get_option( 'riviantrackr_passkeys_options', [] );
 		$account = is_array( $options ) ? (int) ( $options['account_page_id'] ?? 0 ) : 0;
 		if ( $account > 0 && 'publish' === get_post_status( $account ) ) {
-			return (string) get_permalink( $account ) . '#newsletter';
+			return (string) get_permalink( $account ) . ( AccountTab::has_notifications_tab() ? '#notifications' : '#newsletter' );
 		}
 		return $page;
 	}
