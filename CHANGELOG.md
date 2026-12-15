@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.4
+
+The sidebar card leads with the newsletter's name and one line under it, like the other sidebar cards, instead of a small label over a "Your Friday Rivian roundup" headline. Every signup button reads "Sign up", and the confirmations say "You're subscribed" instead of "You're in".
+
 ## 0.6.3
 
 The sidebar card's "Read the latest issue" and "Manage your subscription" links sit 10px apart again. 0.6.2's larger tap area spread them about 30px apart because the card's own margin reset won over the links' negative margin.

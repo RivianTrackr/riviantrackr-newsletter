@@ -95,7 +95,7 @@ final class SignupForm {
 					<input class="rtnl-signup__input" id="rtnl-email" type="email" name="email" autocomplete="email" placeholder="<?php esc_attr_e( 'you@example.com', 'riviantrackr-newsletter' ); ?>" required>
 					<span class="rtnl-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
 					<input type="hidden" name="placement" value="<?php echo esc_attr( $is_page || ( (int) $this->settings->get( 'page_id' ) > 0 && is_page( (int) $this->settings->get( 'page_id' ) ) ) ? 'page' : 'box' ); ?>">
-					<button type="submit" class="rtnl-btn"><?php echo $is_page ? esc_html__( 'Sign me up', 'riviantrackr-newsletter' ) : esc_html__( 'Sign up', 'riviantrackr-newsletter' ); ?></button>
+					<button type="submit" class="rtnl-btn"><?php esc_html_e( 'Sign up', 'riviantrackr-newsletter' ); ?></button>
 				</form>
 				<p class="rtnl-signup__fine" data-rtnl-panel="form">
 					<span data-rtnl-count><?php echo esc_html( self::count_line( $this->stats ? $this->stats->subscribers( Stats::LIVE_TTL ) : null ) ); ?></span>
@@ -114,7 +114,7 @@ final class SignupForm {
 
 			<p class="rtnl-signup__msg" data-rtnl-msg role="status" aria-live="polite" hidden></p>
 			<template data-rtnl-text="sent"><?php esc_html_e( 'Check your inbox for a confirmation link. It can take a minute to arrive.', 'riviantrackr-newsletter' ); ?></template>
-			<template data-rtnl-text="accepted"><?php esc_html_e( 'You’re in. Look for the first issue on Friday morning.', 'riviantrackr-newsletter' ); ?></template>
+			<template data-rtnl-text="accepted"><?php esc_html_e( 'You’re subscribed. The first issue arrives Friday morning.', 'riviantrackr-newsletter' ); ?></template>
 			<template data-rtnl-text="unsubscribed"><?php esc_html_e( 'You’re unsubscribed. No more Friday emails.', 'riviantrackr-newsletter' ); ?></template>
 		</div>
 		<?php
@@ -146,8 +146,7 @@ final class SignupForm {
 		?>
 		<div class="rtnl-signup rtnl-signup--sidebar" data-rtnl-signup>
 			<p class="rtnl-signup__eyebrow"><?php echo esc_html( (string) $this->settings->get( 'name' ) ); ?></p>
-			<h3 class="rtnl-signup__title"><?php esc_html_e( 'Your Friday Rivian roundup', 'riviantrackr-newsletter' ); ?></h3>
-			<p class="rtnl-signup__desc"><?php esc_html_e( 'The week’s news, software updates and our latest stories in one short email.', 'riviantrackr-newsletter' ); ?></p>
+			<p class="rtnl-signup__desc"><?php esc_html_e( 'The week’s Rivian news and software updates in one short email every Friday.', 'riviantrackr-newsletter' ); ?></p>
 
 			<?php if ( $member instanceof \WP_User ) : ?>
 				<div class="rtnl-signup__member" data-rtnl-member data-subscribed="0">
@@ -160,7 +159,7 @@ final class SignupForm {
 					<input class="rtnl-signup__input" id="<?php echo esc_attr( $id ); ?>" type="email" name="email" autocomplete="email" placeholder="<?php esc_attr_e( 'you@example.com', 'riviantrackr-newsletter' ); ?>" required>
 					<span class="rtnl-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
 					<input type="hidden" name="placement" value="sidebar">
-					<button type="submit" class="rtnl-btn"><?php esc_html_e( 'Sign me up', 'riviantrackr-newsletter' ); ?></button>
+					<button type="submit" class="rtnl-btn"><?php esc_html_e( 'Sign up', 'riviantrackr-newsletter' ); ?></button>
 				</form>
 				<p class="rtnl-signup__fine" data-rtnl-panel="form"><span data-rtnl-count><?php echo esc_html( $count ); ?></span> <?php esc_html_e( 'Free, unsubscribe any time.', 'riviantrackr-newsletter' ); ?></p>
 			<?php endif; ?>
@@ -171,7 +170,7 @@ final class SignupForm {
 
 			<p class="rtnl-signup__msg" data-rtnl-msg role="status" aria-live="polite" hidden></p>
 			<template data-rtnl-text="sent"><?php esc_html_e( 'Check your inbox for a confirmation link.', 'riviantrackr-newsletter' ); ?></template>
-			<template data-rtnl-text="accepted"><?php esc_html_e( 'You’re in. See you Friday.', 'riviantrackr-newsletter' ); ?></template>
+			<template data-rtnl-text="accepted"><?php esc_html_e( 'You’re subscribed. The next issue arrives Friday morning.', 'riviantrackr-newsletter' ); ?></template>
 		</div>
 		<?php
 		return (string) ob_get_clean();
@@ -197,8 +196,7 @@ final class SignupForm {
 		?>
 		<div class="rtnl-signup rtnl-signup--sidebar">
 			<p class="rtnl-signup__eyebrow"><?php echo esc_html( (string) $this->settings->get( 'name' ) ); ?></p>
-			<h3 class="rtnl-signup__title"><?php esc_html_e( 'You’re subscribed', 'riviantrackr-newsletter' ); ?></h3>
-			<p class="rtnl-signup__desc"><?php esc_html_e( 'The next issue lands in your inbox Friday morning.', 'riviantrackr-newsletter' ); ?></p>
+			<p class="rtnl-signup__desc"><?php esc_html_e( 'You’re subscribed. The next issue arrives Friday morning.', 'riviantrackr-newsletter' ); ?></p>
 			<?php if ( '' !== $page && IssueBuilder::has_published() ) : ?>
 				<a class="rtnl-signup__more" href="<?php echo esc_url( IssuePages::latest_url( $page ) ); ?>"><?php esc_html_e( 'Read the latest issue', 'riviantrackr-newsletter' ); ?></a>
 			<?php endif; ?>
