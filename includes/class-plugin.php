@@ -30,6 +30,7 @@ final class Plugin {
 		add_action( 'admin_init', [ Installer::class, 'maybe_upgrade' ] );
 
 		$subscriptions->register_hooks();
+		( new Analytics() )->register_hooks();
 		$form->register_hooks();
 		( new AccountTab( $settings, $form, $subscriptions ) )->register_hooks();
 		( new MemberSignup( $settings, $subscriptions ) )->register_hooks();

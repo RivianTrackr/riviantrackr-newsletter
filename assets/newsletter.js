@@ -27,6 +27,13 @@
 		} );
 	}
 
+	// Send the newsletter_signup event the server queued (see Analytics).
+	function flushAnalytics() {
+		if ( typeof window.rtnlGaFlush === 'function' ) {
+			window.rtnlGaFlush();
+		}
+	}
+
 	// Live subscriber count. Cached pages carry the number from when they
 	// were cached, so ask the server for the current one on every load.
 	function refreshCount() {
@@ -91,6 +98,7 @@
 			accept.addEventListener( 'click', function () {
 				busy( accept, true );
 				post( '/accept', { token: token } ).then( function () {
+					flushAnalytics();
 					panels( 'none' );
 					say( text( 'accepted' ) );
 					if ( window.history.replaceState ) {
@@ -137,6 +145,9 @@
 					post( '/me', body ).then( function () {
 						busy( button, false );
 						member.dataset.subscribed = want ? '1' : '0';
+						if ( want ) {
+							flushAnalytics();
+						}
 						member.querySelectorAll( '[data-rtnl-state]' ).forEach( function ( el ) {
 							el.hidden = el.getAttribute( 'data-rtnl-state' ) !== ( want ? '1' : '0' );
 						} );

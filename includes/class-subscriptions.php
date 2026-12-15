@@ -218,6 +218,7 @@ final class Subscriptions {
 			return self::public_error( $done );
 		}
 		self::log( $email, $user_id, 'subscribe', $source, $ip );
+		Analytics::queue( $source );
 		Stats::forget_count( (int) $this->settings->get( 'list_id' ) );
 		if ( $user_id > 0 ) {
 			set_transient( self::STATUS_CACHE . $user_id, '1', 12 * HOUR_IN_SECONDS );
