@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0
+
+Google Analytics gets a `newsletter_signup` event each time someone subscribes: a confirmed signup form, an invite link, the account switch, the join form box or the welcome prompt. Unconfirmed form requests don't count. The event's `method` says which of those it was (`page`, `sidebar`, `box`, `invite`, `account`, `signup`, `welcome`). It goes through Site Kit's `gtag`, from a one-day cookie that a footer script reads and clears, so it works on cached pages and after the join form's wp-login.php steps.
+
 ## 0.6.4
 
 The sidebar card leads with the newsletter's name and one line under it, like the other sidebar cards, instead of a small label over a "Your Friday Rivian roundup" headline. Every signup button reads "Sign up", and the confirmations say "You're subscribed" instead of "You're in".
