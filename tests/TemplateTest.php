@@ -155,6 +155,23 @@ final class TemplateTest extends TestCase {
 		$this->assertStringContainsString( 'Ignore if not you.', $html );
 	}
 
+	public function test_email_tags_only_on_own_links(): void {
+		$tags = 'utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=riviantrackr-weekly';
+		$html = Template::with_email_tags(
+			Template::issue( $this->issue( [ 'socials' => [ [ 'name' => 'X', 'url' => 'https://x.com/RivianTrackr', 'icon' => 'https://riviantrackr.com/x.png' ] ] ] ) ),
+			'https://riviantrackr.com/'
+		);
+		$this->assertStringContainsString( 'href="https://riviantrackr.com/r2/?' . $tags . '"', $html );
+		$this->assertStringNotContainsString( 'href="https://riviantrackr.com/r2/"', $html );
+		$this->assertStringContainsString( 'href="https://x.com/RivianTrackr"', $html );
+		$this->assertStringContainsString( 'src="https://riviantrackr.com/x.png"', $html );
+		$this->assertStringContainsString( 'href="{{ unsubscribe }}"', $html );
+		$this->assertSame( 'href="https://riviantrackr.com/a/?b=1&amp;' . $tags . '#c"', Template::with_email_tags( 'href="https://riviantrackr.com/a/?b=1#c"', 'https://riviantrackr.com/' ) );
+		// WordPress's esc_url() writes & as &#038;, which is not a fragment.
+		$this->assertSame( 'href="https://riviantrackr.com/a/?b=1&#038;c=2&amp;' . $tags . '"', Template::with_email_tags( 'href="https://riviantrackr.com/a/?b=1&#038;c=2"', 'https://riviantrackr.com/' ) );
+		$this->assertSame( 'href="https://riviantrackr.com.evil.test/"', Template::with_email_tags( 'href="https://riviantrackr.com.evil.test/"', 'https://riviantrackr.com/' ) );
+	}
+
 	public function test_href_only_passes_known_merge_tag_shape(): void {
 		$this->assertSame( '{{ unsubscribe }}', Template::href( '{{ unsubscribe }}' ) );
 		$this->assertStringStartsWith( 'http://', Template::href( '{{ x }}"><script>' ) );

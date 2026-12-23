@@ -259,7 +259,8 @@ final class Stats {
 
 	/**
 	 * Brevo's linksStats is url => clicks, sometimes nested per list.
-	 * Unsubscribe and view-in-browser links are left out. Pure, for tests.
+	 * Unsubscribe and view-in-browser links are left out, and so are our own
+	 * campaign tags. Pure, for tests.
 	 *
 	 * @param array<string,mixed> $raw linksStats.
 	 * @return array<string,int>
@@ -271,6 +272,7 @@ final class Stats {
 				if ( is_array( $value ) ) {
 					$walk( $value );
 				} elseif ( is_string( $url ) && str_starts_with( $url, 'http' ) ) {
+					$url           = (string) preg_replace( [ '/(?<=[?&])utm_[a-z]+=[^&#]*&?/', '/[?&](?=#|$)/' ], '', $url );
 					$links[ $url ] = ( $links[ $url ] ?? 0 ) + (int) $value;
 				}
 			}

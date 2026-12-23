@@ -94,6 +94,14 @@ final class WriterStatsTest extends TestCase {
 		$this->assertSame( [ 'https://riviantrackr.com/2026-41/' => 30, 'https://riviantrackr.com/r2/' => 15 ], $links );
 	}
 
+	public function test_links_from_brevo_drops_campaign_tags(): void {
+		$tags = 'utm_source=newsletter&utm_medium=email&utm_campaign=riviantrackr-weekly';
+		$this->assertSame(
+			[ 'https://riviantrackr.com/r2/' => 5, 'https://riviantrackr.com/a/?b=1#c' => 1 ],
+			Stats::links_from_brevo( [ 'https://riviantrackr.com/r2/' => 2, 'https://riviantrackr.com/r2/?' . $tags => 3, 'https://riviantrackr.com/a/?b=1&' . $tags . '#c' => 1 ] )
+		);
+	}
+
 	public function test_averages_weight_by_delivered_and_window_unsubscribes(): void {
 		$rows = [
 			[ 'sent_at' => 2000, 'stats' => [ 'delivered' => 100, 'opens' => 50, 'clicks' => 10, 'unsubscribes' => 2 ] ],

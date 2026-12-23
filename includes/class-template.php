@@ -206,6 +206,24 @@ final class Template {
 	}
 
 	/**
+	 * Adds campaign tags to links that point at this site, so Google Analytics
+	 * counts the visits as Email. Links to other sites and Brevo merge tags
+	 * stay as they are.
+	 */
+	public static function with_email_tags( string $html, string $site_url ): string {
+		$site = preg_quote( esc_url( rtrim( $site_url, '/' ) ), '~' );
+		if ( '' === $site ) {
+			return $html;
+		}
+		return (string) preg_replace_callback(
+			'~href="(' . $site . '(?=[/?#"])(?:&#\d+;|[^"#])*+)(#[^"]*)?"~i',
+			static fn( array $m ): string => 'href="' . $m[1] . ( str_contains( $m[1], '?' ) ? '&amp;' : '?' )
+				. 'utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=riviantrackr-weekly' . ( $m[2] ?? '' ) . '"',
+			$html
+		);
+	}
+
+	/**
 	 * A row of social icons for the footer.
 	 *
 	 * @param array<int,array{name: string, url: string, icon: string}> $socials Networks in display order.
