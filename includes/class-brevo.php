@@ -81,7 +81,6 @@ final class Brevo {
 			// own view-in-browser and unsubscribe links.
 			'header'       => '<!-- -->',
 			'footer'       => '<!-- -->',
-			'utmCampaign'  => 'riviantrackr-weekly',
 		];
 		$reply_to = (string) ( $options['reply_to'] ?? '' );
 		if ( '' !== $reply_to ) {

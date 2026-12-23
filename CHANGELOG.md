@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1
+
+Links to riviantrackr.com in the emailed issue carry campaign tags (`utm_source=newsletter`, `utm_medium=email`, `utm_campaign=riviantrackr-weekly`), so Google Analytics can count those visits as Email. Brevo's own `utmCampaign` setting never added any. The web version of an issue has no tags, and the dashboard's top links leave them out. AIOSEO's "Optimize UTM parameters" has to be off, since it moves the tags behind a `#`.
+
 ## 0.7.0
 
 Google Analytics gets a `newsletter_signup` event each time someone subscribes: a confirmed signup form, an invite link, the account switch, the join form box or the welcome prompt. Unconfirmed form requests don't count. The event's `method` says which of those it was (`page`, `sidebar`, `box`, `invite`, `account`, `signup`, `welcome`). It goes through Site Kit's `gtag`, from a one-day cookie that a footer script reads and clears, so it works on cached pages and after the join form's wp-login.php steps.

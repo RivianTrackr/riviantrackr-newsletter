@@ -268,7 +268,7 @@ final class IssueAdmin {
 			'name'         => $data['name'] . ' · ' . $data['date_label'] . $name_suffix,
 			'subject'      => $data['subject'],
 			'preview_text' => $data['preview_text'],
-			'html'         => Template::issue( $data ),
+			'html'         => Template::with_email_tags( Template::issue( $data ), (string) $data['site_url'] ),
 		];
 	}
 
