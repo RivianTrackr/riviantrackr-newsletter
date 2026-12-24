@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.3
+
+The signup email field is 16px, up from 15px, so iPhones no longer zoom in when you tap it.
+
 ## 0.7.2
 
 A Brevo outage no longer slows the site. Reads from Brevo (the reader count, a member's subscribe status, dashboard numbers) give up after 5 seconds instead of 20, and after one fails they skip Brevo for 5 minutes. The sidebar keeps showing the last reader count it got, for up to a week. Writes (subscribe, unsubscribe, campaigns) keep the 20 second limit and always try. On Dec 23, 2026 Brevo's API hung for about two hours and every uncached page waited 20 seconds on the count.
