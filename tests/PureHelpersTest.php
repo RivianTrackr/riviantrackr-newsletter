@@ -124,4 +124,24 @@ final class PureHelpersTest extends TestCase {
 		$this->assertFalse( \RivianTrackr\Newsletter\MemberSignup::opted_in( [] ), 'rows from before passkeys 1.15' );
 		$this->assertFalse( \RivianTrackr\Newsletter\MemberSignup::opted_in( [ 'extras' => [ 'rtnl_optin' => 'yes' ] ] ) );
 	}
+
+	public function test_brevo_reads_are_gets(): void {
+		$this->assertTrue( Brevo::is_read( 'GET' ) );
+		$this->assertTrue( Brevo::is_read( 'get' ) );
+		$this->assertFalse( Brevo::is_read( 'POST' ) );
+		$this->assertFalse( Brevo::is_read( 'DELETE' ) );
+	}
+
+	public function test_brevo_outage_is_timeout_or_5xx(): void {
+		$this->assertTrue( Brevo::is_outage( 0 ) );
+		$this->assertTrue( Brevo::is_outage( 503 ) );
+		$this->assertTrue( Brevo::is_outage( 522 ) );
+		$this->assertFalse( Brevo::is_outage( 200 ) );
+		$this->assertFalse( Brevo::is_outage( 404 ) );
+		$this->assertFalse( Brevo::is_outage( 429 ) );
+	}
+
+	public function test_brevo_reads_time_out_fast(): void {
+		$this->assertLessThanOrEqual( 5, Brevo::READ_TIMEOUT );
+	}
 }

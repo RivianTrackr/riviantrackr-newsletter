@@ -23,7 +23,8 @@ final class Stats {
 
 	/**
 	 * Subscribers on the Brevo list. Cached for $ttl seconds (an hour by
-	 * default, a minute for the public count).
+	 * default, a minute for the public count). While Brevo is down it returns
+	 * the last count it got, kept for a week.
 	 */
 	public function subscribers( int $ttl = self::CACHE ): ?int {
 		$list_id = (int) $this->settings->get( 'list_id' );
@@ -35,12 +36,15 @@ final class Stats {
 		if ( false !== $cached ) {
 			return (int) $cached;
 		}
+		$last = 'rtnl_subs_last_' . $list_id;
 		$list = $this->brevo->get_list( $list_id );
 		if ( is_wp_error( $list ) ) {
-			return null;
+			$known = get_transient( $last );
+			return false !== $known ? (int) $known : null;
 		}
 		$count = (int) ( $list['uniqueSubscribers'] ?? $list['totalSubscribers'] ?? 0 );
 		set_transient( $key, $count, $ttl );
+		set_transient( $last, $count, WEEK_IN_SECONDS );
 		return $count;
 	}
 
