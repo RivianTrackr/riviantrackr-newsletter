@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.2
+
+A Brevo outage no longer slows the site. Reads from Brevo (the reader count, a member's subscribe status, dashboard numbers) give up after 5 seconds instead of 20, and after one fails they skip Brevo for 5 minutes. The sidebar keeps showing the last reader count it got, for up to a week. Writes (subscribe, unsubscribe, campaigns) keep the 20 second limit and always try. On Dec 23, 2026 Brevo's API hung for about two hours and every uncached page waited 20 seconds on the count.
+
 ## 0.7.1
 
 Links to riviantrackr.com in the emailed issue carry campaign tags (`utm_source=newsletter`, `utm_medium=email`, `utm_campaign=riviantrackr-weekly`), so Google Analytics can count those visits as Email. Brevo's own `utmCampaign` setting never added any. The web version of an issue has no tags, and the dashboard's top links leave them out. AIOSEO's "Optimize UTM parameters" has to be off, since it moves the tags behind a `#`.

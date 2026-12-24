@@ -16,6 +16,16 @@ final class Brevo {
 
 	public const BASE = 'https://api.brevo.com/v3';
 
+	/** Set for a few minutes after a read fails, so reads skip Brevo while it is down. */
+	public const DOWN_KEY = 'rtnl_brevo_down';
+
+	/** How long reads skip Brevo after one fails, in seconds. */
+	public const DOWN_TTL = 5 * MINUTE_IN_SECONDS;
+
+	/** Reads run while a page is built, so they give up fast. Writes get longer. */
+	public const READ_TIMEOUT  = 5;
+	public const WRITE_TIMEOUT = 20;
+
 	public function __construct( private Settings $settings ) {}
 
 	/**
@@ -29,9 +39,13 @@ final class Brevo {
 		if ( '' === $key ) {
 			return new \WP_Error( 'rtnl_no_key', __( 'No Brevo API key is configured.', 'riviantrackr-newsletter' ) );
 		}
+		$read = self::is_read( $method );
+		if ( $read && get_transient( self::DOWN_KEY ) ) {
+			return new \WP_Error( 'rtnl_brevo_down', __( 'Brevo is not answering right now.', 'riviantrackr-newsletter' ), [ 'status' => 503 ] );
+		}
 		$args = [
 			'method'  => $method,
-			'timeout' => 20,
+			'timeout' => $read ? self::READ_TIMEOUT : self::WRITE_TIMEOUT,
 			'headers' => [
 				'api-key'      => $key,
 				'accept'       => 'application/json',
@@ -42,10 +56,13 @@ final class Brevo {
 			$args['body'] = (string) wp_json_encode( $body );
 		}
 		$response = wp_remote_request( self::BASE . $path, $args );
+		$code     = is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );
+		if ( $read && self::is_outage( $code ) ) {
+			set_transient( self::DOWN_KEY, 1, self::DOWN_TTL );
+		}
 		if ( is_wp_error( $response ) ) {
 			return $response;
 		}
-		$code    = (int) wp_remote_retrieve_response_code( $response );
 		$raw     = (string) wp_remote_retrieve_body( $response );
 		$decoded = '' !== $raw ? json_decode( $raw, true ) : [];
 		$decoded = is_array( $decoded ) ? $decoded : [];
@@ -54,6 +71,18 @@ final class Brevo {
 			return new \WP_Error( 'rtnl_brevo_' . $code, $message, [ 'status' => $code ] );
 		}
 		return $decoded;
+	}
+
+	public static function is_read( string $method ): bool {
+		return 'GET' === strtoupper( $method );
+	}
+
+	/**
+	 * A timeout or connection failure (code 0) or a 5xx from Brevo. A 4xx is
+	 * an answer, so it doesn't count.
+	 */
+	public static function is_outage( int $code ): bool {
+		return 0 === $code || $code >= 500;
 	}
 
 	/**
