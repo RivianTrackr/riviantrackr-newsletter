@@ -163,7 +163,7 @@ html[data-rt-theme="dark"] .rtnl-signup {
 	border-radius: 8px;
 	color: var(--rtnl-text);
 	font: inherit;
-	font-size: 15px;
+	font-size: 16px; /* 16px so iOS doesn't zoom on tap */
 	transition: border-color 0.15s ease;
 }
 
