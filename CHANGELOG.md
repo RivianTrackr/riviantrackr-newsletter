@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.4
+
+Admin: the numbers over the dashboard charts are 12px, up from 10px, the design system minimum.
+
 ## 0.7.3
 
 The signup email field is 16px, up from 15px, so iPhones no longer zoom in when you tap it.

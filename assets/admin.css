@@ -762,7 +762,7 @@
 .rtnl-chart__n {
 	margin-bottom: 3px;
 	font-family: var(--rtnl-font-mono);
-	font-size: 10px;
+	font-size: 12px;
 	font-weight: 600;
 	color: var(--rtnl-text-secondary);
 	white-space: nowrap;
